@@ -1,11 +1,15 @@
-# 用户管理系统（包含多个 bug）
+# 用户管理系统（所有 bug 已修复）
 
 users = []
 
 def add_user(name, age):
     """添加用户"""
-    # BUG 1: 没有检查 name 是否为空
-    # BUG 2: 没有检查 age 是否为负数
+    # FIX 1 & 2: 添加参数验证
+    if not name or not isinstance(name, str):
+        raise ValueError("用户名不能为空且必须是字符串")
+    if not isinstance(age, int) or age < 0:
+        raise ValueError("年龄必须是非负整数")
+    
     user = {
         "name": name,
         "age": age
@@ -15,25 +19,26 @@ def add_user(name, age):
 
 def get_user(name):
     """获取用户信息"""
-    # BUG 3: 如果用户不存在会返回 None，但调用者可能没有处理
+    # FIX 3: 返回更友好的提示
     for user in users:
         if user["name"] == name:
             return user
-    return None
+    return {"error": f"用户 '{name}' 不存在"}
 
 def delete_user(name):
     """删除用户"""
-    # BUG 4: 如果没有找到用户，remove 会抛出 ValueError
+    # FIX 4: 返回明确的错误信息
     for user in users:
         if user["name"] == name:
             users.remove(user)
             return f"用户 {name} 已删除"
-    # 应该返回提示而不是 None
-    return None
+    return f"错误：用户 '{name}' 不存在，无法删除"
 
 def list_users():
     """列出所有用户"""
-    # BUG 5: 如果没有用户，返回空列表，但应该返回提示信息
+    # FIX 5: 空列表时返回友好提示
+    if not users:
+        return "暂无用户"
     return users
 
 # 测试代码
