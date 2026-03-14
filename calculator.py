@@ -10,7 +10,9 @@ def multiply(a, b):
     return a * b
 
 def divide(a, b):
-    # BUG: 没有处理除数为0的情况
+    # FIX: 添加除零检查
+    if b == 0:
+        raise ValueError("Cannot divide by zero")
     return a / b
 
 def main():
